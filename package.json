@@ -1,0 +1,20 @@
+{
+  "name": "ecommerce-microservices",
+  "private": true,
+  "workspaces": [
+    "gateway",
+    "services/*",
+    "shared/*"
+  ],
+  "scripts": {
+    "start:gateway": "npm run start --workspace=gateway",
+    "start:auth": "npm run start --workspace=services/auth-service",
+    "start:product": "npm run start --workspace=services/product-service",
+    "start:order": "npm run start --workspace=services/order-service",
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:auth\" \"npm run start:product\" \"npm run start:order\"",
+    "dev": "concurrently \"npm run dev --workspace=gateway\" \"npm run dev --workspace=services/auth-service\" \"npm run dev --workspace=services/product-service\" \"npm run dev --workspace=services/order-service\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
